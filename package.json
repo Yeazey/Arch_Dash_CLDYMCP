@@ -1,0 +1,19 @@
+{
+  "name": "cloudability-multicloud-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Cloud Architecture Dashboard - Provider, Service Type, and Chip breakdown",
+  "type": "module",
+  "main": "src/generate.mjs",
+  "scripts": {
+    "generate": "node src/generate.mjs",
+    "start": "npm run generate"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Cloud Architecture Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;padding:24px}
+.header{text-align:center;margin-bottom:32px}
+.header h1{font-size:28px;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.header .subtitle{color:#94a3b8;font-size:14px}
+.total-banner{display:flex;justify-content:center;gap:40px;margin-bottom:32px;flex-wrap:wrap}
+.total-card{background:#1e293b;border-radius:12px;padding:16px 32px;text-align:center;border:1px solid #334155}
+.total-card .label{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.total-card .value{font-size:28px;font-weight:700;color:#f8fafc;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1400px;margin:0 auto}
+.section{background:#1e293b;border-radius:16px;padding:24px;border:1px solid #334155}
+.section h2{font-size:18px;font-weight:600;margin-bottom:16px;color:#f1f5f9}
+.section-content{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.chart-container{flex:0 0 200px;display:flex;justify-content:center}
+.table-container{flex:1;min-width:300px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:#94a3b8;font-weight:500;padding:8px 12px;border-bottom:1px solid #334155;font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:10px 12px;border-bottom:1px solid #1e293b}
+tr:hover td{background:#334155;border-radius:4px}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.bar{background:#334155;border-radius:4px;height:8px;width:100%;min-width:80px}
+.bar-fill{height:100%;border-radius:4px;transition:width 0.5s}
+svg{display:block;margin:0 auto}
+.footer{text-align:center;color:#64748b;font-size:12px;margin-top:32px;padding-top:16px;border-top:1px solid #334155}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.section:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Multi-Cloud Architecture Dashboard</h1>
+  <div class="subtitle">Period: 2026-06-01 to 2026-06-23 | Generated: 6/23/2026, 8:25:21 AM</div>
+</div>
+<div class="total-banner">
+  <div class="total-card"><div class="label">Total Cloud Spend (MTD)</div><div class="value">$10,106,767</div></div>
+  <div class="total-card"><div class="label">Compute Spend (with Instance Type)</div><div class="value">$3,662,310</div></div>
+  <div class="total-card"><div class="label">Cloud Providers</div><div class="value">6</div></div>
+</div>
+<div class="grid">
+  <div class="section">
+    <h2>☁️ Cloud Provider Breakdown</h2>
+    <div class="section-content">
+      <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 0 1 118.75206130220572,153.82255847953923 Z" fill="#FF9900" opacity="0.85"/><path d="M90,90 L118.75206130220572,153.82255847953923 A70,70 0 0 1 26.740686352560168,60.029026761634306 Z" fill="#0078D4" opacity="0.85"/><path d="M90,90 L26.740686352560168,60.029026761634306 A70,70 0 0 1 63.93009399460044,25.035702105928735 Z" fill="#F80000" opacity="0.85"/><path d="M90,90 L63.93009399460044,25.035702105928735 A70,70 0 0 1 78.9462024379972,20.87826999084686 Z" fill="#29B5E8" opacity="0.85"/><path d="M90,90 L78.9462024379972,20.87826999084686 A70,70 0 0 1 89.95157136332107,20.00001675237951 Z" fill="#4285F4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$10,106,767</text></svg></div>
+      <div class="table-container">
+        <table><thead><tr><th>Provider</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
+        <tbody>
+    <tr>
+      <td><span class="dot" style="background:#FF9900"></span>Amazon</td>
+      <td class="num">$4,372,537</td>
+      <td class="num">43.3%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:43.26345458224646%;background:#FF9900"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#0078D4"></span>Azure</td>
+      <td class="num">$3,919,242</td>
+      <td class="num">38.8%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:38.778389943634565%;background:#0078D4"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#F80000"></span>OCI</td>
+      <td class="num">$1,201,132</td>
+      <td class="num">11.9%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:11.884436348289242%;background:#F80000"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#29B5E8"></span>Snowflake</td>
+      <td class="num">$358,782</td>
+      <td class="num">3.5%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:3.5499172417859484%;background:#29B5E8"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#4285F4"></span>GCP</td>
+      <td class="num">$253,962</td>
+      <td class="num">2.5%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:2.512790944715897%;background:#4285F4"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#FF3621"></span>Databricks</td>
+      <td class="num">$1,113</td>
+      <td class="num">0.0%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:0.011010939327902753%;background:#FF3621"></div></div></td>
+    </tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>🏗️ Service Type Breakdown</h2>
+    <div class="section-content">
+      <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 1 1 44.759503277125084,143.416265839794 Z" fill="#6366f1" opacity="0.85"/><path d="M90,90 L44.759503277125084,143.416265839794 A70,70 0 0 1 80.39297507131033,20.662383427034825 Z" fill="#8b5cf6" opacity="0.85"/><path d="M90,90 L80.39297507131033,20.662383427034825 A70,70 0 0 1 85.26971486305396,20.16000857300176 Z" fill="#f59e0b" opacity="0.85"/><path d="M90,90 L85.26971486305396,20.16000857300176 A70,70 0 0 1 89.99999999999999,20 Z" fill="#06b6d4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$10,257,738</text></svg></div>
+      <div class="table-container">
+        <table><thead><tr><th>Type</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
+        <tbody>
+    <tr>
+      <td><span class="dot" style="background:#6366f1"></span>IaaS</td>
+      <td class="num">$6,276,102</td>
+      <td class="num">62.1%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:62.09801757796109%;background:#6366f1"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#8b5cf6"></span>PaaS</td>
+      <td class="num">$3,756,867</td>
+      <td class="num">37.2%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:37.17179809419533%;background:#8b5cf6"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#f59e0b"></span>AI/ML</td>
+      <td class="num">$114,363</td>
+      <td class="num">1.1%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:1.1315455077100132%;background:#f59e0b"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#06b6d4"></span>Containers</td>
+      <td class="num">$110,406</td>
+      <td class="num">1.1%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:1.0923953034010625%;background:#06b6d4"></div></div></td>
+    </tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>🧬 Chip Architecture Breakdown</h2>
+    <div class="section-content">
+      <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 0 1 104.29170994272134,158.5255209897241 Z" fill="#6366f1" opacity="0.85"/><path d="M90,90 L104.29170994272134,158.5255209897241 A70,70 0 0 1 20.334981108839187,96.83996658575225 Z" fill="#f59e0b" opacity="0.85"/><path d="M90,90 L20.334981108839187,96.83996658575225 A70,70 0 0 1 67.30041589696957,23.78271463168059 Z" fill="#10b981" opacity="0.85"/><path d="M90,90 L67.30041589696957,23.78271463168059 A70,70 0 0 1 88.02071265666468,20.027988298087976 Z" fill="#ef4444" opacity="0.85"/><path d="M90,90 L88.02071265666468,20.027988298087976 A70,70 0 0 1 89.52043309926353,20.001642765078273 Z" fill="#8b5cf6" opacity="0.85"/><path d="M90,90 L89.52043309926353,20.001642765078273 A70,70 0 0 1 89.99999999999999,20 Z" fill="#06b6d4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$3,662,310</text></svg></div>
+      <div class="table-container">
+        <table><thead><tr><th>Architecture</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
+        <tbody>
+    <tr>
+      <td><span class="dot" style="background:#6366f1"></span>Intel</td>
+      <td class="num">$1,711,308</td>
+      <td class="num">46.7%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:46.727567486611434%;background:#6366f1"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#f59e0b"></span>AMD</td>
+      <td class="num">$978,378</td>
+      <td class="num">26.7%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:26.714783477831176%;background:#f59e0b"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#10b981"></span>Graviton (ARM)</td>
+      <td class="num">$780,129</td>
+      <td class="num">21.3%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:21.30155293391009%;background:#10b981"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#ef4444"></span>Other/Unknown</td>
+      <td class="num">$176,011</td>
+      <td class="num">4.8%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:4.806017022454209%;background:#ef4444"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#8b5cf6"></span>NVIDIA GPU</td>
+      <td class="num">$12,490</td>
+      <td class="num">0.3%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:0.341041879376806%;background:#8b5cf6"></div></div></td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#06b6d4"></span>ARM (Ampere/Other)</td>
+      <td class="num">$3,993</td>
+      <td class="num">0.1%</td>
+      <td><div class="bar"><div class="bar-fill" style="width:0.10903719981631815%;background:#06b6d4"></div></div></td>
+    </tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">Multi-Cloud Architecture Dashboard • Data sourced from Cloudability via MCP • Classifications based on vendor documentation</div>
+</body></html>
