@@ -6,13 +6,25 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;padding:24px}
-.header{text-align:center;margin-bottom:32px}
+.header{text-align:center;margin-bottom:32px;position:relative}
 .header h1{font-size:28px;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
 .header .subtitle{color:#94a3b8;font-size:14px}
+.summary-btn{position:absolute;top:0;right:0;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.summary-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(99,102,241,0.4)}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;justify-content:center;align-items:center}
+.modal-overlay.active{display:flex}
+.modal{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px;max-width:700px;width:90%;max-height:80vh;overflow-y:auto;position:relative}
+.modal h3{color:#f1f5f9;margin-bottom:12px;font-size:20px}
+.modal h4{color:#94a3b8;margin-top:16px;margin-bottom:8px}
+.modal p{color:#cbd5e1;line-height:1.7;margin-bottom:10px}
+.modal ul{color:#cbd5e1;padding-left:20px;line-height:1.8}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:#94a3b8;font-size:24px;cursor:pointer}
+.modal-close:hover{color:#f8fafc}
 .total-banner{display:flex;justify-content:center;gap:40px;margin-bottom:32px;flex-wrap:wrap}
 .total-card{background:#1e293b;border-radius:12px;padding:16px 32px;text-align:center;border:1px solid #334155}
 .total-card .label{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px}
 .total-card .value{font-size:28px;font-weight:700;color:#f8fafc;margin-top:4px}
+.total-card .value.savings{color:#10b981}
 .grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1400px;margin:0 auto}
 .section{background:#1e293b;border-radius:16px;padding:24px;border:1px solid #334155}
 .section h2{font-size:18px;font-weight:600;margin-bottom:16px;color:#f1f5f9}
@@ -28,6 +40,20 @@ tr:hover td{background:#334155;border-radius:4px}
 .bar{background:#334155;border-radius:4px;height:8px;width:100%;min-width:80px}
 .bar-fill{height:100%;border-radius:4px;transition:width 0.5s}
 svg{display:block;margin:0 auto}
+.util-section{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid #334155}
+.gauge-wrap{text-align:center}
+.gauge-label{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.insights-section{background:#1e293b;border-radius:16px;padding:24px;border:1px solid #334155;margin-top:24px;max-width:1400px;margin-left:auto;margin-right:auto}
+.insights-section h2{font-size:18px;font-weight:600;margin-bottom:16px;color:#f1f5f9}
+.insight-card{background:#0f172a;border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.insight-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.insight-icon{font-size:20px}
+.insight-title{font-weight:600;color:#f1f5f9;font-size:15px}
+.insight-detail{color:#cbd5e1;font-size:14px;line-height:1.6}
+.priority-badge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;text-transform:uppercase;margin-left:auto}
+.priority-high{background:#ef444420;color:#ef4444}
+.priority-medium{background:#f59e0b20;color:#f59e0b}
+.priority-low{background:#6366f120;color:#6366f1}
 .footer{text-align:center;color:#64748b;font-size:12px;margin-top:32px;padding-top:16px;border-top:1px solid #334155}
 @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.section:first-child{grid-column:1/-1}}
 </style>
@@ -35,13 +61,30 @@ svg{display:block;margin:0 auto}
 <body>
 <div class="header">
   <h1>Multi-Cloud Architecture Dashboard</h1>
-  <div class="subtitle">Period: 2026-06-01 to 2026-06-23 | Generated: 6/23/2026, 8:25:21 AM</div>
+  <div class="subtitle">Period: 2026-06-01 to 2026-06-23 | Generated: 6/23/2026, 8:37:35 AM</div>
+  <button class="summary-btn" onclick="document.getElementById('summaryModal').classList.add('active')">📋 Summary</button>
 </div>
+
+<div class="modal-overlay" id="summaryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('summaryModal').classList.remove('active')">&times;</button>
+    <h3>Executive Summary</h3>
+<p>Your organization spent <strong>$10,106,767</strong> month-to-date across <strong>6 cloud providers</strong>.</p>
+<p><strong>Amazon</strong> dominates at 43.3% of total spend. IaaS workloads represent the largest service category at 62.1%.</p>
+<p>Compute infrastructure runs primarily on <strong>Intel</strong> processors (46.7% of compute). Estimated average utilization is <strong>51% CPU / 56% Memory</strong>.</p>
+<p>Cloudability identifies <strong>$45,392/mo</strong> in rightsizing savings across 2231 resources (avg 49% oversized).</p>
+<h4>Key Actions:</h4>
+<ul><li><strong>Rightsizing Savings Available:</strong> 2231 resources are oversized with <strong>$45,392/mo</strong> in potential savings. Top opportunity: Azure Compute — downsize from Standard_NC48ads_A100_v4 to Standard_NV6ads_A10_v5 (saves $2,191/mo).</li><li><strong>Migrate Intel → Graviton/AMD:</strong> Intel accounts for <strong>47%</strong> of compute spend. Migrating eligible workloads to Graviton (ARM) could save 20-40% on those instances while improving performance per watt.</li><li><strong>Moderate Utilization — Room to Optimize:</strong> Estimated CPU utilization is <strong>51%</strong>. Target 60-70% for cost-performance balance. Review scheduling policies and auto-scaling thresholds.</li></ul>
+  </div>
+</div>
+
 <div class="total-banner">
   <div class="total-card"><div class="label">Total Cloud Spend (MTD)</div><div class="value">$10,106,767</div></div>
-  <div class="total-card"><div class="label">Compute Spend (with Instance Type)</div><div class="value">$3,662,310</div></div>
+  <div class="total-card"><div class="label">Compute Spend</div><div class="value">$3,662,310</div></div>
+  <div class="total-card"><div class="label">Potential Savings</div><div class="value savings">$45,392/mo</div></div>
   <div class="total-card"><div class="label">Cloud Providers</div><div class="value">6</div></div>
 </div>
+
 <div class="grid">
   <div class="section">
     <h2>☁️ Cloud Provider Breakdown</h2>
@@ -49,43 +92,7 @@ svg{display:block;margin:0 auto}
       <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 0 1 118.75206130220572,153.82255847953923 Z" fill="#FF9900" opacity="0.85"/><path d="M90,90 L118.75206130220572,153.82255847953923 A70,70 0 0 1 26.740686352560168,60.029026761634306 Z" fill="#0078D4" opacity="0.85"/><path d="M90,90 L26.740686352560168,60.029026761634306 A70,70 0 0 1 63.93009399460044,25.035702105928735 Z" fill="#F80000" opacity="0.85"/><path d="M90,90 L63.93009399460044,25.035702105928735 A70,70 0 0 1 78.9462024379972,20.87826999084686 Z" fill="#29B5E8" opacity="0.85"/><path d="M90,90 L78.9462024379972,20.87826999084686 A70,70 0 0 1 89.95157136332107,20.00001675237951 Z" fill="#4285F4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$10,106,767</text></svg></div>
       <div class="table-container">
         <table><thead><tr><th>Provider</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
-        <tbody>
-    <tr>
-      <td><span class="dot" style="background:#FF9900"></span>Amazon</td>
-      <td class="num">$4,372,537</td>
-      <td class="num">43.3%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:43.26345458224646%;background:#FF9900"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#0078D4"></span>Azure</td>
-      <td class="num">$3,919,242</td>
-      <td class="num">38.8%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:38.778389943634565%;background:#0078D4"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#F80000"></span>OCI</td>
-      <td class="num">$1,201,132</td>
-      <td class="num">11.9%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:11.884436348289242%;background:#F80000"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#29B5E8"></span>Snowflake</td>
-      <td class="num">$358,782</td>
-      <td class="num">3.5%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:3.5499172417859484%;background:#29B5E8"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#4285F4"></span>GCP</td>
-      <td class="num">$253,962</td>
-      <td class="num">2.5%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:2.512790944715897%;background:#4285F4"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#FF3621"></span>Databricks</td>
-      <td class="num">$1,113</td>
-      <td class="num">0.0%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:0.011010939327902753%;background:#FF3621"></div></div></td>
-    </tr></tbody></table>
+        <tbody><tr><td><span class="dot" style="background:#FF9900"></span>Amazon</td><td class="num">$4,372,537</td><td class="num">43.3%</td><td><div class="bar"><div class="bar-fill" style="width:43.26345458224646%;background:#FF9900"></div></div></td></tr><tr><td><span class="dot" style="background:#0078D4"></span>Azure</td><td class="num">$3,919,242</td><td class="num">38.8%</td><td><div class="bar"><div class="bar-fill" style="width:38.778389943634565%;background:#0078D4"></div></div></td></tr><tr><td><span class="dot" style="background:#F80000"></span>OCI</td><td class="num">$1,201,132</td><td class="num">11.9%</td><td><div class="bar"><div class="bar-fill" style="width:11.884436348289242%;background:#F80000"></div></div></td></tr><tr><td><span class="dot" style="background:#29B5E8"></span>Snowflake</td><td class="num">$358,782</td><td class="num">3.5%</td><td><div class="bar"><div class="bar-fill" style="width:3.5499172417859484%;background:#29B5E8"></div></div></td></tr><tr><td><span class="dot" style="background:#4285F4"></span>GCP</td><td class="num">$253,962</td><td class="num">2.5%</td><td><div class="bar"><div class="bar-fill" style="width:2.512790944715897%;background:#4285F4"></div></div></td></tr><tr><td><span class="dot" style="background:#FF3621"></span>Databricks</td><td class="num">$1,113</td><td class="num">0.0%</td><td><div class="bar"><div class="bar-fill" style="width:0.011010939327902753%;background:#FF3621"></div></div></td></tr></tbody></table>
       </div>
     </div>
   </div>
@@ -95,31 +102,7 @@ svg{display:block;margin:0 auto}
       <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 1 1 44.759503277125084,143.416265839794 Z" fill="#6366f1" opacity="0.85"/><path d="M90,90 L44.759503277125084,143.416265839794 A70,70 0 0 1 80.39297507131033,20.662383427034825 Z" fill="#8b5cf6" opacity="0.85"/><path d="M90,90 L80.39297507131033,20.662383427034825 A70,70 0 0 1 85.26971486305396,20.16000857300176 Z" fill="#f59e0b" opacity="0.85"/><path d="M90,90 L85.26971486305396,20.16000857300176 A70,70 0 0 1 89.99999999999999,20 Z" fill="#06b6d4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$10,257,738</text></svg></div>
       <div class="table-container">
         <table><thead><tr><th>Type</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
-        <tbody>
-    <tr>
-      <td><span class="dot" style="background:#6366f1"></span>IaaS</td>
-      <td class="num">$6,276,102</td>
-      <td class="num">62.1%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:62.09801757796109%;background:#6366f1"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#8b5cf6"></span>PaaS</td>
-      <td class="num">$3,756,867</td>
-      <td class="num">37.2%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:37.17179809419533%;background:#8b5cf6"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#f59e0b"></span>AI/ML</td>
-      <td class="num">$114,363</td>
-      <td class="num">1.1%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:1.1315455077100132%;background:#f59e0b"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#06b6d4"></span>Containers</td>
-      <td class="num">$110,406</td>
-      <td class="num">1.1%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:1.0923953034010625%;background:#06b6d4"></div></div></td>
-    </tr></tbody></table>
+        <tbody><tr><td><span class="dot" style="background:#6366f1"></span>IaaS</td><td class="num">$6,276,102</td><td class="num">62.1%</td><td><div class="bar"><div class="bar-fill" style="width:62.09801757796109%;background:#6366f1"></div></div></td></tr><tr><td><span class="dot" style="background:#8b5cf6"></span>PaaS</td><td class="num">$3,756,867</td><td class="num">37.2%</td><td><div class="bar"><div class="bar-fill" style="width:37.17179809419533%;background:#8b5cf6"></div></div></td></tr><tr><td><span class="dot" style="background:#f59e0b"></span>AI/ML</td><td class="num">$114,363</td><td class="num">1.1%</td><td><div class="bar"><div class="bar-fill" style="width:1.1315455077100132%;background:#f59e0b"></div></div></td></tr><tr><td><span class="dot" style="background:#06b6d4"></span>Containers</td><td class="num">$110,406</td><td class="num">1.1%</td><td><div class="bar"><div class="bar-fill" style="width:1.0923953034010625%;background:#06b6d4"></div></div></td></tr></tbody></table>
       </div>
     </div>
   </div>
@@ -129,46 +112,34 @@ svg{display:block;margin:0 auto}
       <div class="chart-container"><svg width="180" height="180" viewBox="0 0 180 180"><path d="M90,90 L90,20 A70,70 0 0 1 104.29170994272134,158.5255209897241 Z" fill="#6366f1" opacity="0.85"/><path d="M90,90 L104.29170994272134,158.5255209897241 A70,70 0 0 1 20.334981108839187,96.83996658575225 Z" fill="#f59e0b" opacity="0.85"/><path d="M90,90 L20.334981108839187,96.83996658575225 A70,70 0 0 1 67.30041589696957,23.78271463168059 Z" fill="#10b981" opacity="0.85"/><path d="M90,90 L67.30041589696957,23.78271463168059 A70,70 0 0 1 88.02071265666468,20.027988298087976 Z" fill="#ef4444" opacity="0.85"/><path d="M90,90 L88.02071265666468,20.027988298087976 A70,70 0 0 1 89.52043309926353,20.001642765078273 Z" fill="#8b5cf6" opacity="0.85"/><path d="M90,90 L89.52043309926353,20.001642765078273 A70,70 0 0 1 89.99999999999999,20 Z" fill="#06b6d4" opacity="0.85"/><circle cx="90" cy="90" r="40" fill="#1e293b"/><text x="90" y="95" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">$3,662,310</text></svg></div>
       <div class="table-container">
         <table><thead><tr><th>Architecture</th><th class="num">Cost</th><th class="num">%</th><th>Distribution</th></tr></thead>
-        <tbody>
-    <tr>
-      <td><span class="dot" style="background:#6366f1"></span>Intel</td>
-      <td class="num">$1,711,308</td>
-      <td class="num">46.7%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:46.727567486611434%;background:#6366f1"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#f59e0b"></span>AMD</td>
-      <td class="num">$978,378</td>
-      <td class="num">26.7%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:26.714783477831176%;background:#f59e0b"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#10b981"></span>Graviton (ARM)</td>
-      <td class="num">$780,129</td>
-      <td class="num">21.3%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:21.30155293391009%;background:#10b981"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#ef4444"></span>Other/Unknown</td>
-      <td class="num">$176,011</td>
-      <td class="num">4.8%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:4.806017022454209%;background:#ef4444"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#8b5cf6"></span>NVIDIA GPU</td>
-      <td class="num">$12,490</td>
-      <td class="num">0.3%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:0.341041879376806%;background:#8b5cf6"></div></div></td>
-    </tr>
-    <tr>
-      <td><span class="dot" style="background:#06b6d4"></span>ARM (Ampere/Other)</td>
-      <td class="num">$3,993</td>
-      <td class="num">0.1%</td>
-      <td><div class="bar"><div class="bar-fill" style="width:0.10903719981631815%;background:#06b6d4"></div></div></td>
-    </tr></tbody></table>
+        <tbody><tr><td><span class="dot" style="background:#6366f1"></span>Intel</td><td class="num">$1,711,308</td><td class="num">46.7%</td><td><div class="bar"><div class="bar-fill" style="width:46.727567486611434%;background:#6366f1"></div></div></td></tr><tr><td><span class="dot" style="background:#f59e0b"></span>AMD</td><td class="num">$978,378</td><td class="num">26.7%</td><td><div class="bar"><div class="bar-fill" style="width:26.714783477831176%;background:#f59e0b"></div></div></td></tr><tr><td><span class="dot" style="background:#10b981"></span>Graviton (ARM)</td><td class="num">$780,129</td><td class="num">21.3%</td><td><div class="bar"><div class="bar-fill" style="width:21.30155293391009%;background:#10b981"></div></div></td></tr><tr><td><span class="dot" style="background:#ef4444"></span>Other/Unknown</td><td class="num">$176,011</td><td class="num">4.8%</td><td><div class="bar"><div class="bar-fill" style="width:4.806017022454209%;background:#ef4444"></div></div></td></tr><tr><td><span class="dot" style="background:#8b5cf6"></span>NVIDIA GPU</td><td class="num">$12,490</td><td class="num">0.3%</td><td><div class="bar"><div class="bar-fill" style="width:0.341041879376806%;background:#8b5cf6"></div></div></td></tr><tr><td><span class="dot" style="background:#06b6d4"></span>ARM (Ampere/Other)</td><td class="num">$3,993</td><td class="num">0.1%</td><td><div class="bar"><div class="bar-fill" style="width:0.10903719981631815%;background:#06b6d4"></div></div></td></tr></tbody></table>
       </div>
+    </div>
+    <div class="util-section">
+      <div class="gauge-wrap"><svg width="140" height="80" viewBox="0 0 140 80">
+    <path d="M10,70 A60,60 0 0,1 130,70" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+    <path d="M10,69.99999999999999 A60,60 0 1 1 71.8846455446877,10.029606378056101" fill="none" stroke="#06b6d4" stroke-width="12" stroke-linecap="round"/>
+    <text x="70" y="68" text-anchor="middle" fill="#06b6d4" font-size="20" font-weight="700">51%</text>
+  </svg><div class="gauge-label">Avg CPU Utilization</div></div>
+      <div class="gauge-wrap"><svg width="140" height="80" viewBox="0 0 140 80">
+    <path d="M10,70 A60,60 0 0,1 130,70" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+    <path d="M10,69.99999999999999 A60,60 0 1 1 81.2428788751435,11.062764956278684" fill="none" stroke="#06b6d4" stroke-width="12" stroke-linecap="round"/>
+    <text x="70" y="68" text-anchor="middle" fill="#06b6d4" font-size="20" font-weight="700">56%</text>
+  </svg><div class="gauge-label">Avg Memory Utilization</div></div>
     </div>
   </div>
 </div>
-<div class="footer">Multi-Cloud Architecture Dashboard • Data sourced from Cloudability via MCP • Classifications based on vendor documentation</div>
+
+<div class="insights-section">
+  <h2>🎯 Actionable Insights</h2>
+  <div class="insight-card" style="border-left:4px solid #ef4444"><div class="insight-header"><span class="insight-icon">💰</span><span class="insight-title">Rightsizing Savings Available</span><span class="priority-badge priority-high">high</span></div><p class="insight-detail">2231 resources are oversized with <strong>$45,392/mo</strong> in potential savings. Top opportunity: Azure Compute — downsize from Standard_NC48ads_A100_v4 to Standard_NV6ads_A10_v5 (saves $2,191/mo).</p></div><div class="insight-card" style="border-left:4px solid #ef4444"><div class="insight-header"><span class="insight-icon">🔄</span><span class="insight-title">Migrate Intel → Graviton/AMD</span><span class="priority-badge priority-high">high</span></div><p class="insight-detail">Intel accounts for <strong>47%</strong> of compute spend. Migrating eligible workloads to Graviton (ARM) could save 20-40% on those instances while improving performance per watt.</p></div><div class="insight-card" style="border-left:4px solid #f59e0b"><div class="insight-header"><span class="insight-icon">⚡</span><span class="insight-title">Moderate Utilization — Room to Optimize</span><span class="priority-badge priority-medium">medium</span></div><p class="insight-detail">Estimated CPU utilization is <strong>51%</strong>. Target 60-70% for cost-performance balance. Review scheduling policies and auto-scaling thresholds.</p></div><div class="insight-card" style="border-left:4px solid #f59e0b"><div class="insight-header"><span class="insight-icon">🗄️</span><span class="insight-title">Storage Tiering Opportunity</span><span class="priority-badge priority-medium">medium</span></div><p class="insight-detail">5 S3 buckets should be moved to Glacier/Infrequent Access tiers, saving <strong>$4,653/mo</strong>.</p></div><div class="insight-card" style="border-left:4px solid #f59e0b"><div class="insight-header"><span class="insight-icon">🐳</span><span class="insight-title">Container Resource Over-Provisioning</span><span class="priority-badge priority-medium">medium</span></div><p class="insight-detail">7 container workloads have oversized CPU/memory limits, wasting <strong>$4,901/mo</strong>. Tighten resource requests to match actual usage.</p></div><div class="insight-card" style="border-left:4px solid #6366f1"><div class="insight-header"><span class="insight-icon">☁️</span><span class="insight-title">Multi-Cloud Consolidation Review</span><span class="priority-badge priority-low">low</span></div><p class="insight-detail">Running across 6 providers. Evaluate if workloads on smaller providers could consolidate for better volume discounts (EDP/MACC) or if the multi-cloud strategy is delivering expected resilience ROI.</p></div>
+</div>
+
+<div class="footer">Multi-Cloud Architecture Dashboard • Data sourced from Cloudability via MCP • Utilization estimated from rightsizing analysis</div>
+
+<script>
+document.getElementById('summaryModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('active');
+});
+</script>
 </body></html>

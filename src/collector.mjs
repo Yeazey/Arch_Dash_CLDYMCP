@@ -62,6 +62,11 @@ export class DataCollector {
     });
   }
 
+  async getRightsizing(limit = 50) {
+    console.log('📊 Fetching rightsizing recommendations...');
+    return this.callTool('cldy_rightsizing_list', { limit, sort: '-potentialSavings' });
+  }
+
   async disconnect() {
     if (this.transport) await this.transport.close();
   }
