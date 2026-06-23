@@ -1,1 +1,9 @@
-node_modules\n.env\noutput/\n.DS_Store
+node_modules/
+.env
+.env.local
+.env.*.local
+output/
+.DS_Store
+*.pem
+*.key
+*.cert
